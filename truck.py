@@ -7,7 +7,11 @@ class Truck(Vehicle): # Car class inherits from Vehicle
         self.liters_per_hundred_km = fuel_consumption * number_of_trailers # Fuel consumption per 100 km depends on number of trailers
 
     def fill_up(self, liters: int):
+        if liters < 0:
+            print("Error: Cannot fill up with a negative amount.")
+            return
         self.fuel_level += liters
+    # Alternatively, we could raise an exception for invalid/negative input, but for now we will keep it simple
 
     def drive(self, distance: float):
         fuel_consumed = distance * self.liters_per_hundred_km / 100 # Calculate fuel consumed based on distance and fuel consumption rate
